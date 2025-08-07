@@ -1,0 +1,12 @@
+#server端配置
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: remote_route
+          uri: https://httpbin.org/get
+          predicates:
+            - Path=/httpbin/**
+          filters:
+            - StripPrefix=1
+
